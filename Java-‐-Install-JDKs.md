@@ -23,35 +23,31 @@ Install Homebrew
 ## Switch Between JDK Versions
 Since different services run on different JRE’s, switching between JDK versions is necessary when running the build commands from the command line.
 
-Add the following to ~/.zshrc (or ~/.bashrc if using bash)
+1. Add the following to ~/.zshrc (or ~/.bashrc if using bash)
 
+`jdk() {`
+      `version=`
+      `unset JAVA_HOME;`
+      `export JAVA_HOME=$(/usr/libexec/java_home -v"$version");`
+      `java -version`
+`}`
 
+2. Source to reflect changes
 
-jdk() {
-      version=$1
-      unset JAVA_HOME;
-      export JAVA_HOME=$(/usr/libexec/java_home -v"$version");
-      java -version
-}
-Source to reflect changes
+`source ~/.zshrc`
 
+## Switch between JDK versions
 
+`% jdk 1.8`
+`openjdk version "1.8.0_312"`
+`OpenJDK Runtime Environment (build 1.8.0_312-bre_2021_10_20_23_15-b00)`
+`OpenJDK 64-Bit Server VM (build 25.312-b00, mixed mode)`
 
-source ~/.zshrc
-Switch between JDK versions
+`% jdk 11`
+`openjdk version "11.0.12" 2021-07-20`
+`OpenJDK Runtime Environment Homebrew (build 11.0.12+0)`
+`OpenJDK 64-Bit Server VM Homebrew (build 11.0.12+0, mixed mode)`
 
+## Show current Java version
 
-
-% jdk 1.8
-openjdk version "1.8.0_312"
-OpenJDK Runtime Environment (build 1.8.0_312-bre_2021_10_20_23_15-b00)
-OpenJDK 64-Bit Server VM (build 25.312-b00, mixed mode)
-% jdk 11
-openjdk version "11.0.12" 2021-07-20
-OpenJDK Runtime Environment Homebrew (build 11.0.12+0)
-OpenJDK 64-Bit Server VM Homebrew (build 11.0.12+0, mixed mode)
-Show current Java version
-
-
-
-java -version
+`java -version`
