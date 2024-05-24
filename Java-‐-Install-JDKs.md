@@ -5,15 +5,19 @@ Our Java services currently run on either Java 8 or Java 11.
 Install Homebrew
 
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+
 `brew tap homebrew/cask-versions`
+
 ## Install JDK 1.8
 
 `brew install openjdk@8`
-`sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk`
-`Install JDK 11`
 
+`sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk`
+
+## Install JDK 11
 
 `brew install openjdk@11`
+
 `sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk`
 
 ## List installed Java versions
@@ -25,12 +29,17 @@ Since different services run on different JRE’s, switching between JDK version
 
 1. Add the following to ~/.zshrc (or ~/.bashrc if using bash)
 
-`jdk() {`
-      `version=`
-      `unset JAVA_HOME;`
-      `export JAVA_HOME=$(/usr/libexec/java_home -v"$version");`
-      `java -version`
-`}`
+
+      `jdk() {`
+           
+           `version=unset JAVA_HOME;`
+
+           `export JAVA_HOME=$(/usr/libexec/java_home -v"$version");`
+
+           `java -version`
+    
+      `}`
+
 
 2. Source to reflect changes
 
