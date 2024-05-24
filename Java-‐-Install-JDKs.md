@@ -1,31 +1,26 @@
-Install JDKs
+# Install JDKs
 Our Java services currently run on either Java 8 or Java 11.
 
-Homebrew (Mac OS)
+## # Homebrew (Mac OS)
 Install Homebrew
 
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+`brew tap homebrew/cask-versions`
+## Install JDK 1.8
+
+`brew install openjdk@8`
+`sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk`
+`Install JDK 11`
 
 
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew tap homebrew/cask-versions
-Install JDK 1.8
+`brew install openjdk@11`
+`sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk`
 
+## List installed Java versions
 
+`/usr/libexec/java_home -V`
 
-brew install openjdk@8
-sudo ln -sfn /usr/local/opt/openjdk@8/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-8.jdk
-Install JDK 11
-
-
-
-brew install openjdk@11
-sudo ln -sfn /usr/local/opt/openjdk@11/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk-11.jdk
-List installed Java versions
-
-
-
-/usr/libexec/java_home -V
-Switch Between JDK Versions
+## Switch Between JDK Versions
 Since different services run on different JRE’s, switching between JDK versions is necessary when running the build commands from the command line.
 
 Add the following to ~/.zshrc (or ~/.bashrc if using bash)
