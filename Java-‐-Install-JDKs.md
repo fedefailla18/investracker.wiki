@@ -30,15 +30,16 @@ Since different services run on different JRE’s, switching between JDK version
 1. Add the following to ~/.zshrc (or ~/.bashrc if using bash)
 
 
-      `jdk() {`
-           
-           `version=unset JAVA_HOME;`
+        jdk() {
 
-           `export JAVA_HOME=$(/usr/libexec/java_home -v"$version");`
+          version=unset JAVA_HOME;
 
-           `java -version`
-    
-      `}`
+          export JAVA_HOME=$(/usr/libexec/java_home -v"$version");
+
+          java -version
+
+        }
+
 
 
 2. Source to reflect changes
@@ -48,14 +49,21 @@ Since different services run on different JRE’s, switching between JDK version
 ## Switch between JDK versions
 
 `% jdk 1.8`
+
 `openjdk version "1.8.0_312"`
+
 `OpenJDK Runtime Environment (build 1.8.0_312-bre_2021_10_20_23_15-b00)`
+
 `OpenJDK 64-Bit Server VM (build 25.312-b00, mixed mode)`
 
 `% jdk 11`
+
 `openjdk version "11.0.12" 2021-07-20`
+
 `OpenJDK Runtime Environment Homebrew (build 11.0.12+0)`
+
 `OpenJDK 64-Bit Server VM Homebrew (build 11.0.12+0, mixed mode)`
+
 
 ## Show current Java version
 
